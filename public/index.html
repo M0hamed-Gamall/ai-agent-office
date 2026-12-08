@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI Office</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%234f8cff'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, sans-serif; background: #14161c; color: #e8e8ee; }
+  header { padding: 10px 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; background: #1c1f27; }
+  header h1 { font-size: 18px; margin: 0 8px 0 0; display: flex; align-items: center; gap: 8px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #4f8cff; box-shadow: 0 0 10px #4f8cff; }
+  input { flex: 1; min-width: 220px; padding: 8px 10px; border-radius: 6px; border: 1px solid #3a3f4d; background: #0f1116; color: inherit; }
+  button { padding: 8px 14px; border-radius: 6px; border: 0; background: #4f8cff; color: white; font-weight: 600; cursor: pointer; }
+  button:disabled { background: #3a3f4d; cursor: default; }
+  button.no { background: #c0504d; }
+  #stats { font-size: 12px; color: #9aa0b0; }
+  #banner { display: none; padding: 10px 16px; background: #ffb020; color: #222; font-weight: 600; align-items: center; gap: 10px; }
+  #banner.show { display: flex; }
+  main { display: flex; gap: 12px; padding: 12px; flex-wrap: wrap; }
+  canvas { width: 900px; max-width: 100%; border-radius: 10px; cursor: pointer; background: #222; }
+  aside { flex: 1; min-width: 280px; display: flex; flex-direction: column; gap: 10px; }
+  .card { background: #1c1f27; border-radius: 10px; padding: 12px; }
+  .card h3 { margin: 0 0 6px; font-size: 14px; }
+  pre { margin: 0; white-space: pre-wrap; word-break: break-word; font: 12.5px/1.45 ui-monospace, Menlo, Consolas, monospace; max-height: 190px; overflow: auto; }
+  .label { font-size: 11px; text-transform: uppercase; color: #9aa0b0; margin: 8px 0 3px; }
+  #log { max-height: 140px; }
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="dot"></span>AI Office</h1>
+  <input id="topic" placeholder="Give the team a topic, e.g. Why is the sky blue?" maxlength="200">
+  <button id="run">Start work</button>
+  <span id="stats"></span>
+</header>
+<div id="banner"><span id="bannerText">The Manager needs your approval</span>
+  <button id="yes">Approve</button><button id="no" class="no">Reject</button></div>
+<main>
+  <canvas id="office"></canvas>
+  <aside>
+    <div class="card" id="panel">
+      <h3 id="pName">Click a character</h3>
+      <div id="pState"></div>
+      <div class="label">Current task</div><pre id="pTask">-</pre>
+      <div class="label">Last output</div><pre id="pOutput">-</pre>
+    </div>
+    <div class="card"><h3>Final result</h3><pre id="result">(nothing yet)</pre></div>
+    <div class="card"><h3>Activity log</h3><pre id="log"></pre></div>
+  </aside>
+</main>
+<script src="office.js"></script>
+</body>
+</html>
