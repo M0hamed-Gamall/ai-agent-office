@@ -1,0 +1,25 @@
+{
+  "name": "ai-office",
+  "version": "2.0.0",
+  "description": "A tiny browser-based virtual office where 4 AI agents (Manager, Researcher, Writer, Reviewer) work while you watch.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "demo": "cross-env LLM_PROVIDER=mock tsx src/server.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "cross-env": "^7.0.3",
+    "tsx": "^4.19.0",
+    "typescript": "^5.5.0"
+  }
+}
